@@ -1,0 +1,97 @@
+######################################################################
+# user.action — Custom ad/tracker blocking rules
+######################################################################
+
+{{alias}}
++block-as-image     = +block{Blocked as image} +handle-as-image
+-block-as-image     = -block
+
+######################################################################
+# BLOCK: Common ad networks & trackers
+######################################################################
+{+block{Ad/Tracker Blocked}}
+.doubleclick.net
+.googleadservices.com
+.googlesyndication.com
+.google-analytics.com
+.googletagmanager.com
+.googleadservices.com
+.doubleclick.net
+.facebook.com
+.fbcdn.net
+.fbcdn.com
+.platform.twitter.com
+.syndication.twitter.com
+.analytics.twitter.com
+.scorecardresearch.com
+.quantserve.com
+.addthis.com
+.sharethis.com
+.chartbeat.com
+.quantcount.com
+.inspectlet.com
+.hotjar.com
+.clicky.com
+.statcounter.com
+.piwik.org
+.mixpanel.com
+.segment.io
+.amplitude.com
+.newrelic.com
+.pingdom.com
+.bounceexchange.com
+.crazyegg.com
+.optimizely.com
+.mouseflow.com
+.intercom.io
+.zendesk.com
+.adroll.com
+.criteo.com
+.criteo.net
+.taboola.com
+.outbrain.com
+.revcontent.com
+.taboolasyndication.com
+.outbrainjs.com
+
+######################################################################
+# BLOCK: Web bugs / tracking pixels
+######################################################################
+{+block{Tracking Pixel} +handle-as-image}
+.google-analytics.com/collect
+.facebook.com/tr/
+.bing.com/action/
+.pingdom.net/
+/.*pixel.*
+/.*beacon.*
+/.*track.*\.gif$
+/.*analytics.*
+
+######################################################################
+# BLOCK: Social media widgets (optional — comment out if you use them)
+######################################################################
+{+block{Social Widget}}
+.platform.twitter.com
+.connect.facebook.net
+.platform.linkedin.com
+/apis.google.com
+/widgets.wp.com
+
+######################################################################
+# FILTER: Remove common ad containers from HTML
+######################################################################
+# (handled in user.filter)
+
+######################################################################
+# Allow cookies for sites that break without them
+######################################################################
+{ -crunch-incoming-cookies -crunch-outgoing-cookies }
+.accounts.google.com
+.mail.google.com
+.docs.google.com
+
+######################################################################
+# Allow popups for specific sites (example)
+######################################################################
+{ -filter{all-popups} }
+.accounts.google.com

@@ -1,0 +1,11 @@
+# user.filter — Content filtering rules
+
+FILTER: remove-ad-containers Remove common ad container elements
+s/<div[^>]*class="[^"]*(ad|ads|advert|sponsor|banner|social|share|widget|popup|modal|overlay)[^"]*"[^>]*>.*?<\/div>//gsi
+s/<iframe[^>]*src="[^"]*(doubleclick|googleads|facebook|twitter|analytics|tracking|pixel|beacon|ads)[^"]*"[^>]*><\/iframe>//gsi
+s/<script[^>]*src="[^"]*(google-analytics|googletagmanager|facebook|twitter|analytics|tracking|pixel|beacon|ads)[^"]*"[^>]*><\/script>//gsi
+s/<img[^>]*src="[^"]*(pixel|beacon|tracking|analytics|open\.facebook)[^"]*"[^>]*>//gsi
+
+FILTER: remove-empty-cleanup Clean up leftover empty elements
+s/<div[^>]*>\s*<\/div>//gsi
+s/<span[^>]*>\s*<\/span>//gsi
